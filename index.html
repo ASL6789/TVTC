@@ -1,656 +1,145 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TVTC | متجر تجميعات البيسي الجاهزة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-main: #070b14;
-      --bg-card: #0e1626;
-      --bg-card-hover: #131f36;
-      --blue-primary: #1d6eff;
-      --blue-glow: #38bdf8;
-      --blue-dark: #0f357a;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-color: rgba(56, 189, 248, 0.18);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* شريط التنقل */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(7, 11, 20, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .logo {
-      font-size: 1.8rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #fff;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .logo span {
-      color: var(--blue-glow);
-      text-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      margin: 0 0.8rem;
-      font-weight: 600;
-      transition: color 0.25s;
-    }
-
-    nav a:hover {
-      color: var(--blue-glow);
-    }
-
-    .cart-btn {
-      background: linear-gradient(135deg, var(--blue-primary), #0284c7);
-      color: #fff;
-      border: none;
-      padding: 0.6rem 1.2rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(29, 110, 255, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .cart-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 26px rgba(56, 189, 248, 0.55);
-    }
-
-    /* القسم الرئيسي Hero */
-    .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem 3.5rem;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(29, 110, 255, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--blue-glow);
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--blue-glow), #60a5fa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-      max-width: 580px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue-primary), #0284c7);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.85rem 1.7rem;
-      border-radius: 12px;
-      font-weight: 700;
-      box-shadow: 0 8px 25px rgba(29, 110, 255, 0.35);
-      transition: transform 0.2s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      text-decoration: none;
-      padding: 0.85rem 1.7rem;
-      border-radius: 12px;
-      font-weight: 700;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--blue-glow);
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .hero-box {
-      background: radial-gradient(circle at top right, rgba(29, 110, 255, 0.28), rgba(14, 22, 38, 0.96) 68%);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 1.6rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .hero-pc-img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      margin-bottom: 1.1rem;
-      background: #050a14;
-      display: block;
-    }
-
-    .hero-box h3 {
-      color: var(--blue-glow);
-      margin-bottom: 0.9rem;
-      font-size: 1.15rem;
-    }
-
-    .spec-highlight {
-      list-style: none;
-      display: grid;
-      gap: 0.6rem;
-    }
-
-    .spec-highlight li {
-      background: rgba(7, 11, 20, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      padding: 0.6rem 0.9rem;
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.92rem;
-    }
-
-    .spec-highlight li span:last-child {
-      color: var(--blue-glow);
-      font-weight: 700;
-    }
-
-    /* قسم التجميعات */
-    .section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 4.5rem;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .section-header h2 {
-      font-size: 1.9rem;
-      font-weight: 800;
-    }
-
-    .filters {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
-      padding: 0.5rem 1rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--blue-primary);
-      color: #fff;
-      border-color: var(--blue-primary);
-    }
-
-    .builds-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .build-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s, border-color 0.25s, background 0.25s;
-    }
-
-    .build-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--blue-glow);
-      background: var(--bg-card-hover);
-    }
-
-    .build-image-wrap {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 1rem;
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      background: #050912;
-    }
-
-    .build-image {
-      width: 100%;
-      height: 195px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .build-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(7, 11, 20, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--blue-glow);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 0.2rem 0.65rem;
-      border-radius: 8px;
-    }
-
-    .build-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 0.85rem;
-    }
-
-    .specs-list {
-      list-style: none;
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-      padding: 0.9rem 0;
-      margin-bottom: 1.2rem;
-      display: grid;
-      gap: 0.5rem;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .specs-list strong {
-      color: var(--text-main);
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--blue-glow);
-    }
-
-    .price small {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .add-btn {
-      background: var(--blue-primary);
-      color: #fff;
-      border: none;
-      padding: 0.65rem 1.15rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .add-btn:hover {
-      background: #2563eb;
-    }
-
-    /* مميزات TVTC */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1rem;
-    }
-
-    .feature-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 1.5rem;
-    }
-
-    .feature-box h3 {
-      color: var(--blue-glow);
-      margin-bottom: 0.5rem;
-      font-size: 1.1rem;
-    }
-
-    .feature-box p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    /* الفوتر */
-    footer {
-      border-top: 1px solid var(--border-color);
-      background: #05080f;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    footer strong {
-      color: var(--blue-glow);
-    }
-
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 2.5rem;
-      }
-      nav {
-        display: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVTC | PC STORE</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">TV<span>TC</span></a>
-      <nav>
-        <a href="#builds">التجميعات</a>
-        <a href="#why-tvtc">لماذا TVTC؟</a>
-        <a href="#contact">تواصل معنا</a>
-      </nav>
-      <button class="cart-btn" id="cartBtn" onclick="alert('عدد الأجهزة في السلة: ' + cartCount)">
-        السلة (<span id="cartCount">0</span>)
-      </button>
+<div class="topbar">⚡ TVTC STORE | عالم تجميعات الكمبيوتر بين يديك</div>
+
+<header>
+  <a href="#" class="logo">TV<span>TC</span>.</a>
+  <nav>
+    <a href="#">الرئيسية</a>
+    <a href="#categories">الأقسام</a>
+    <a href="#products">التجميعات</a>
+    <a href="#about">عن المتجر</a>
+  </nav>
+  <div class="actions">
+    <input id="search" placeholder="ابحث عن جهاز...">
+    <button class="cart-button" onclick="openCart()">🛒 <span id="count">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <small>WELCOME TO TVTC PC STORE</small>
+    <h1>قوة الأداء تبدأ<br>من <span>اختيارك.</span></h1>
+    <p>اكتشف أفضل تجميعات الكمبيوتر الجاهزة، من الأجهزة الاقتصادية إلى أجهزة الألعاب الاحترافية.</p>
+    <a href="#products" class="btn">اكتشف التجميعات ←</a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="heading">
+    <small>PC COLLECTIONS</small>
+    <h2>اختر مستوى جهازك</h2>
+    <p>تجميعات تناسب احتياجاتك وميزانيتك</p>
+  </div>
+  <div class="categories">
+    <article class="category" onclick="setFilter('اقتصادية')">
+      <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=700" alt="تجميعة اقتصادية">
+      <h3>التجميعات الاقتصادية</h3>
+      <p>للدراسة والعمل والاستخدام اليومي</p>
+    </article>
+    <article class="category" onclick="setFilter('متوسطة')">
+      <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=700" alt="تجميعة متوسطة">
+      <h3>التجميعات المتوسطة</h3>
+      <p>للألعاب والتصميم والمهام المتعددة</p>
+    </article>
+    <article class="category" onclick="setFilter('قوية')">
+      <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=700" alt="تجميعة احترافية">
+      <h3>التجميعات الاحترافية</h3>
+      <p>للألعاب الثقيلة والمونتاج</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="heading">
+    <small>OUR GAMING PCS</small>
+    <h2>أجهزة TVTC الجاهزة</h2>
+    <p>تعرف على مواصفات كل جهاز وسعره</p>
+  </div>
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter active" onclick="setFilter('الكل',this)">الكل</button>
+      <button class="filter" onclick="setFilter('اقتصادية',this)">اقتصادية</button>
+      <button class="filter" onclick="setFilter('متوسطة',this)">متوسطة</button>
+      <button class="filter" onclick="setFilter('قوية',this)">قوية</button>
     </div>
-  </header>
+    <select id="sort" onchange="render()">
+      <option value="default">الترتيب الافتراضي</option>
+      <option value="low">السعر الأقل</option>
+      <option value="high">السعر الأعلى</option>
+    </select>
+  </div>
+  <p id="results"></p>
+  <div class="grid" id="grid"></div>
+</section>
 
-  <section class="hero">
-    <div>
-      <span class="badge">أداء عالي • تبريد احترافي • جاهز للتشغيل</span>
-      <h1>تجميعات بيسي جاهزة من <span>TVTC</span></h1>
-      <p>
-        أقوى تجميعات الألعاب وصناعة المحتوى والعمل الهندسي، مختبرة بالكامل ومرتبة بأعلى معايير الكيبل مانجمنت لتشغيل فوري دون أي عناء.
-      </p>
-      <div class="hero-actions">
-        <a href="#builds" class="btn-primary">تصفح التجميعات</a>
-        <a href="#why-tvtc" class="btn-secondary">اكتشف مميزاتنا</a>
-      </div>
+<section class="features" id="about">
+  <div><span>💻</span><h3>تجميعات متنوعة</h3><p>خيارات تناسب جميع الميزانيات</p></div>
+  <div><span>⚙️</span><h3>مواصفات واضحة</h3><p>تعرف على مكونات جهازك</p></div>
+  <div><span>🛒</span><h3>تسوق سهل</h3><p>أضف منتجاتك وأكمل طلبك</p></div>
+</section>
+
+<footer>
+  <h2>TV<span>TC</span>.</h2>
+  <p>متجر متخصص في أجهزة الكمبيوتر والتجميعات الجاهزة.</p>
+  <p>مشروع أكاديمي تجريبي - الأسعار والطلبات افتراضية.</p>
+  <p>© 2026 TVTC PC STORE</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>🛒 سلة المشتريات</h2>
+    <button onclick="closeCart()" class="close">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total">
+    <span>الإجمالي</span>
+    <span id="total">0 ر.س</span>
+  </div>
+  <button class="btn full" onclick="checkout()">إتمام الطلب</button>
+</aside>
+
+<div class="modal" id="detailModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>تفاصيل التجميعة</h2>
+      <button class="close" onclick="closeDetail()">×</button>
     </div>
+    <div id="detailContent"></div>
+  </div>
+</div>
 
-    <div class="hero-box">
-      <img id="heroPcImg" class="hero-pc-img" alt="تجميعة الشهر TVTC Pro Blue" />
-      <h3>تجميعة الشهر — TVTC Pro Blue</h3>
-      <ul class="spec-highlight">
-        <li><span>المعالج</span><span>Core i7-14700K</span></li>
-        <li><span>كرت الشاشة</span><span>RTX 4070 Super 12GB</span></li>
-        <li><span>الرامات</span><span>32GB DDR5 6000MHz</span></li>
-        <li><span>التخزين</span><span>1TB NVMe Gen4</span></li>
-      </ul>
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>إتمام الطلب</h2>
+      <button class="close" onclick="closeCheckout()">×</button>
     </div>
-  </section>
+    <p>أدخل بياناتك التجريبية لإكمال الطلب.</p>
+    <form id="orderForm">
+      <input id="customer" placeholder="الاسم الكامل" required>
+      <input id="phone" placeholder="رقم الجوال" type="tel" required>
+      <input id="city" placeholder="المدينة" required>
+      <button class="btn full" type="submit">تأكيد الطلب</button>
+    </form>
+    <p class="note">لا يوجد دفع حقيقي أو شحن فعلي.</p>
+  </div>
+</div>
 
-  <section class="section" id="builds">
-    <div class="section-header">
-      <h2>التجميعات الجاهزة</h2>
-      <div class="filters">
-        <button class="filter-btn active" onclick="filterBuilds('all', this)">الكل</button>
-        <button class="filter-btn" onclick="filterBuilds('gaming', this)">ألعاب (Gaming)</button>
-        <button class="filter-btn" onclick="filterBuilds('creator', this)">صناع المحتوى</button>
-        <button class="filter-btn" onclick="filterBuilds('budget', this)">اقتصادية</button>
-      </div>
-    </div>
+<div class="toast" id="toast"></div>
 
-    <div class="builds-grid" id="buildsGrid"></div>
-  </section>
-
-  <section class="section" id="why-tvtc">
-    <div class="section-header">
-      <h2>لماذا تختار متجر TVTC؟</h2>
-    </div>
-    <div class="features">
-      <div class="feature-box">
-        <h3>اختبار ضغط كامل</h3>
-        <p>كل جهاز يمر باختبارات حرارة وأداء قبل الشحن لضمان الاستقرار التام تحت أقصى ضغط.</p>
-      </div>
-      <div class="feature-box">
-        <h3>تنسيق كيابل احترافي</h3>
-        <p>مظهر نظيف وانسيابية ممتازة للهواء داخل الصندوق بلون أزرق وأسود متناسق.</p>
-      </div>
-      <div class="feature-box">
-        <h3>نظام جاهز ومحدث</h3>
-        <p>تثبيت النظام والتعريفات الأساسية وجاهزية فورية بمجرد توصيل الكهرباء.</p>
-      </div>
-      <div class="feature-box">
-        <h3>ضمان ودعم فني</h3>
-        <p>ضمان على القطع ودعم فني لمساعدتك في اختيار التجميعة الأنسب لاحتياجك.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer id="contact">
-    <p>متجر <strong>TVTC</strong> لتجميعات البيسي الجاهزة — تصميم وهوية زرقاء وسوداء.</p>
-  </footer>
-
-  <script>
-    // دالة توليد صور تجميعات بيسي احترافية باللون الأزرق والأسود
-    function createPcImage(label, accentColor, fanCount) {
-      const fansSvg = Array.from({ length: fanCount }).map((_, i) => {
-        const cy = 62 + i * 44;
-        return `
-          <circle cx="290" cy="${cy}" r="17" fill="#060b16" stroke="${accentColor}" stroke-width="2.5"/>
-          <circle cx="290" cy="${cy}" r="6" fill="${accentColor}" opacity="0.85"/>
-          <line x1="276" y1="${cy}" x2="304" y2="${cy}" stroke="${accentColor}" stroke-width="1.5" opacity="0.7"/>
-          <line x1="290" y1="${cy - 14}" x2="290" y2="${cy + 14}" stroke="${accentColor}" stroke-width="1.5" opacity="0.7"/>
-        `;
-      }).join('');
-
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#050914"/>
-              <stop offset="100%" stop-color="#0d1b36"/>
-            </linearGradient>
-            <radialGradient id="glow" cx="50%" cy="50%" r="55%">
-              <stop offset="0%" stop-color="${accentColor}" stop-opacity="0.35"/>
-              <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="600" height="340" fill="url(#bg)"/>
-          <circle cx="300" cy="170" r="160" fill="url(#glow)"/>
-          <!-- هيكل الكيس -->
-          <rect x="195" y="34" width="210" height="250" rx="16" fill="#091122" stroke="${accentColor}" stroke-width="2.5"/>
-          <!-- الزجاج الجانبي -->
-          <rect x="210" y="48" width="135" height="220" rx="10" fill="#060b16" stroke="rgba(148,163,184,0.22)" stroke-width="1.5"/>
-          <!-- مبرد المعالج -->
-          <rect x="232" y="76" width="44" height="44" rx="10" fill="#0e1b33" stroke="${accentColor}" stroke-width="2.5"/>
-          <circle cx="254" cy="98" r="11" fill="none" stroke="#38bdf8" stroke-width="2"/>
-          <!-- كرت الشاشة -->
-          <rect x="220" y="156" width="114" height="28" rx="6" fill="#10203d" stroke="${accentColor}" stroke-width="2"/>
-          <line x1="230" y1="170" x2="324" y2="170" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10 6"/>
-          <!-- مزود الطاقة السفلي -->
-          <rect x="218" y="218" width="118" height="38" rx="6" fill="#0b1528" stroke="rgba(56,189,248,0.3)" stroke-width="1.5"/>
-          <text x="277" y="242" fill="#94a3b8" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">TVTC POWER</text>
-          <!-- المراوح الأمامية -->
-          ${fansSvg}
-          <!-- أرجل الكيس -->
-          <rect x="212" y="284" width="28" height="10" rx="3" fill="#1e293b"/>
-          <rect x="360" y="284" width="28" height="10" rx="3" fill="#1e293b"/>
-          <!-- اسم الموديل -->
-          <text x="300" y="320" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="15" font-weight="bold" letter-spacing="1.5" text-anchor="middle">${label}</text>
-        </svg>
-      `;
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-    }
-
-    // تعيين صورة تجميعة الشهر في القسم الرئيسي
-    document.getElementById('heroPcImg').src = createPcImage('TVTC PRO BLUE EDITION', '#38bdf8', 4);
-
-    const builds = [
-      {
-        id: 1,
-        tier: "فئة اقتصادية",
-        category: "budget",
-        title: "TVTC Starter Blue",
-        image: createPcImage("TVTC STARTER BLUE", "#2563eb", 3),
-        cpu: "Ryzen 5 5600",
-        gpu: "RTX 4060 8GB",
-        ram: "16GB DDR4 3200MHz",
-        storage: "1TB NVMe SSD",
-        price: "3,450 ر.س"
-      },
-      {
-        id: 2,
-        tier: "فئة الألعاب المتقدمة",
-        category: "gaming",
-        title: "TVTC Cyber Force",
-        image: createPcImage("TVTC CYBER FORCE", "#38bdf8", 4),
-        cpu: "Core i5-14600KF",
-        gpu: "RTX 4070 12GB",
-        ram: "32GB DDR5 5600MHz",
-        storage: "1TB NVMe Gen4",
-        price: "5,600 ر.س"
-      },
-      {
-        id: 3,
-        tier: "فئة الاحتراف والإنتاج",
-        category: "creator",
-        title: "TVTC Studio Apex",
-        image: createPcImage("TVTC STUDIO APEX", "#0ea5e9", 4),
-        cpu: "Ryzen 9 7900X",
-        gpu: "RTX 4070 Ti Super 16GB",
-        ram: "64GB DDR5 6000MHz",
-        storage: "2TB NVMe Gen4",
-        price: "8,200 ر.س"
-      }
-    ];
-
-    let cartCount = 0;
-
-    function renderBuilds(category = 'all') {
-      const grid = document.getElementById('buildsGrid');
-      const filtered = category === 'all' ? builds : builds.filter(b => b.category === category);
-
-      grid.innerHTML = filtered.map(build => `
-        <article class="build-card">
-          <div>
-            <div class="build-image-wrap">
-              <img class="build-image" src="${build.image}" alt="${build.title}" />
-              <span class="build-badge">${build.tier}</span>
-            </div>
-            <h3 class="build-title">${build.title}</h3>
-            <ul class="specs-list">
-              <li><strong>المعالج:</strong> ${build.cpu}</li>
-              <li><strong>كرت الشاشة:</strong> ${build.gpu}</li>
-              <li><strong>الذاكرة:</strong> ${build.ram}</li>
-              <li><strong>التخزين:</strong> ${build.storage}</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <div class="price">${build.price} <small>شامل التجميع</small></div>
-            <button class="add-btn" onclick="addToCart('${build.title}')">أضف للسلة</button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function filterBuilds(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderBuilds(category);
-    }
-
-    function addToCart(name) {
-      cartCount++;
-      document.getElementById('cartCount').textContent = cartCount;
-      alert(`تمت إضافة "${name}" إلى السلة.`);
-    }
-
-    renderBuilds();
-  </script>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
